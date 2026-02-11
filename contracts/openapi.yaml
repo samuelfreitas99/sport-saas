@@ -1,0 +1,103 @@
+openapi: 3.0.0
+info:
+  title: API do Projeto
+  version: 1.0.0
+paths:
+  /auth/login:
+    post:
+      summary: Autenticação de usuário
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Sucesso
+  /auth/refresh:
+    post:
+      summary: Atualizar token de autenticação
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refresh_token:
+                  type: string
+      responses:
+        '200':
+          description: Sucesso
+  /auth/me:
+    get:
+      summary: Informações do usuário autenticado
+      responses:
+        '200':
+          description: Sucesso
+  /organizations/list:
+    get:
+      summary: Listar organizações
+      parameters:
+        - in: query
+          name: org_id
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Sucesso
+  /sports_center/locations:
+    post:
+      summary: Criar local de esporte
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                organization_id:
+                  type: string
+                name:
+                  type: string
+                address:
+                  type: string
+      responses:
+        '201':
+          description: Criado
+  /sports_center/locations/{location_id}:
+    get:
+      summary: Obter local de esporte
+      parameters:
+        - in: path
+          name: location_id
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Sucesso
+  /sports_center/locations/{location_id}/availability:
+    get:
+      summary: Verificar disponibilidade do local de esporte
+      parameters:
+        - in: path
+          name: location_id
+          schema:
+            type: string
+        - in: query
+          name: start_time
+          schema:
+            type: string
+        - in: query
+          name: end_time
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Sucesso
