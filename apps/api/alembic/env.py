@@ -5,6 +5,9 @@ fileConfig('alembic.ini')
 
 from app.core.db import Base
 
+def get_url():
+    return os.getenv("DATABASE_URL", "postgresql://user:password@localhost/dbname")
+
 def run_migrations_offline():
     url = get_url()
     context.configure(
