@@ -1,0 +1,15 @@
+.aider*
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+.env.*
+*.log
+
+# OS/Editor
+.DS_Store
+.vscode/
+.idea/
